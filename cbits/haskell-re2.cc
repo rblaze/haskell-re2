@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdlib>
+#include <cstring>
 
 #include <re2/re2.h>
 #include <re2/set.h>
