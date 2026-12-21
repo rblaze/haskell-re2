@@ -6,6 +6,7 @@
 
 #include <re2/re2.h>
 #include <re2/set.h>
+#include <re2/stringpiece.h>
 
 #define HSRE2_MALLOC(type, count) static_cast<type*>(malloc(sizeof(type)*count))
 

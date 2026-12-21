@@ -14,27 +14,35 @@ concurrency:
 
 jobs:
   build:
-    name: GHC ${{ matrix.ghc }}
-    # Pin to Ubuntu 24.04 until re2.cabal uses pkg-config and a newer C++ standard for Abseil-backed RE2 releases.
-    runs-on: ubuntu-24.04
+    name: ${{ matrix.os }} / GHC ${{ matrix.ghc }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         ghc:
           - "9.6"
           - "9.8"
           - "9.10"
           - "9.12"
           - "9.14"
+        include:
+          - os: macos-latest
+            ghc: "9.14"
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Install RE2
+      - name: Install RE2 (Linux)
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libre2-dev
+          sudo apt-get install -y --no-install-recommends pkg-config libre2-dev
+
+      - name: Install RE2 (macOS)
+        if: runner.os == 'macOS'
+        run: brew install pkgconf re2
 
       - name: Set up Haskell
         id: setup-haskell
