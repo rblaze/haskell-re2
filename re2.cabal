@@ -1,6 +1,6 @@
 cabal-version: 3.0
 name: re2
-version: 0.3
+version: 0.3.1
 license: MIT
 license-file: license.txt
 author: John Millikin <john@john-millikin.com>
