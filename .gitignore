@@ -1,4 +1,5 @@
 .stack-work
-dist
+dist/
+dist-newstyle/
 /google-re2*/
 /source.tar.gz
